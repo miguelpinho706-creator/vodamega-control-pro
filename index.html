@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b13">
+<title>VODAMEGA CONTROL PRO</title>
+<style>
+:root{--bg:#080b13;--panel:#111724;--panel2:#0d1320;--line:#202b3d;--muted:#8995a8;--white:#f4f7fc;--blue:#3988ff;--green:#22c78a;--red:#ef4056;--gold:#f3b64c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17243c 0,#080b13 55%);color:var(--white);font:14px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+.app{max-width:900px;margin:auto;padding:16px 14px 90px}.top{display:flex;align-items:center;gap:12px;margin:8px 0 20px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(145deg,#e51e3c,#8d1029);display:grid;place-items:center;font-weight:900;font-size:17px;box-shadow:0 7px 24px #e51e3c33}.brand{flex:1}.brand h1{font-size:17px;letter-spacing:.6px;margin:0}.brand small{color:var(--muted)}.connected{font-size:11px;color:var(--green);border:1px solid #1c654f;background:#0c2c25;padding:7px 10px;border-radius:20px}
+.tabs{display:flex;gap:8px;overflow:auto;margin:0 0 16px}.tab{white-space:nowrap;border:1px solid var(--line);background:#101725;color:#aab5c7;border-radius:12px;padding:10px 13px;font-weight:650}.tab.active{background:#1b2b46;color:#fff;border-color:#355b8c}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:20px 0 11px;font-weight:750;font-size:15px}.muted{color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric,.agent,.log,.box{background:linear-gradient(145deg,#141c2b,#0f1521);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 8px 25px #0002}.metric{min-height:92px;display:flex;justify-content:space-between;align-items:center}.metric small{color:var(--muted);display:block;margin-bottom:8px}.metric strong{font-size:23px;letter-spacing:.2px}.metric .ico{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:#17375c;color:#72b6ff}.metric.purple .ico{background:#30204d;color:#c49aff}.metric.gold .ico{background:#402b16;color:#ffc56a}.metric.green .ico{background:#123b31;color:#5ee3b1}
+.agent-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.agent{padding:12px}.agent-head{display:flex;align-items:center;gap:9px}.phone{width:37px;height:37px;border-radius:12px;background:#123b31;color:#5ce1af;display:grid;place-items:center;border:1px solid #237b60}.agent-name{font-weight:750}.agent-sub{font-size:11px;color:var(--muted);margin-top:3px}.count{margin-left:auto;color:var(--gold);font-size:17px;font-weight:800}.simline{margin:11px 0 9px;background:#0a101a;border:1px solid #1b2637;border-radius:11px;padding:9px;font-size:12px;color:#b8c3d3;display:flex;justify-content:space-between}.status{font-size:11px;color:var(--green)}.agent-foot{display:flex;align-items:center;justify-content:space-between}.pill{border-radius:20px;padding:5px 9px;font-size:10px;font-weight:750;background:#152a49;color:#8dbbff}.action{border:0;background:var(--blue);color:#fff;border-radius:11px;padding:10px 13px;font-weight:750}.action.secondary{background:#202b3d;color:#dce5f2}.action.danger{background:#4a1d2a;color:#ff9eaa}.filters{display:flex;gap:7px;margin-bottom:10px}.filter{background:#141c2b;border:1px solid var(--line);color:#aeb9c9;border-radius:18px;padding:7px 12px;font-size:11px}.filter.active{background:#f4f6fa;color:#101622}.logs{display:grid;gap:9px}.log{display:flex;align-items:center;gap:10px;padding:11px}.dot{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#123b31;color:#5ce1af;font-size:17px;flex:none}.dot.pending{background:#443416;color:#ffcb69}.log-main{min-width:0;flex:1}.log-main b{display:block;font-size:14px}.log-main small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.amount{text-align:right;font-weight:800;color:#83b8ff;white-space:nowrap}.state{display:block;font-size:10px;margin-top:4px;padding:3px 7px;border-radius:12px;background:#123b31;color:#6ce4b7}.state.pending{background:#443416;color:#ffcb69}
+.panel{display:none}.panel.active{display:block}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label{display:block;color:#aeb9c9;font-size:12px;margin:0 0 6px}input,select{width:100%;border:1px solid #29364b;background:#090f19;color:white;border-radius:11px;padding:12px;font:inherit;outline:none}input:focus,select:focus{border-color:#438df2}.field{margin-bottom:12px}.notice{border:1px solid #76551d;background:#2b2110;color:#f5d18c;border-radius:13px;padding:12px;font-size:12px;line-height:1.5;margin-bottom:14px}.userrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}.userrow:last-child{border:0}.tag{font-size:10px;padding:4px 7px;border-radius:12px;background:#123b31;color:#6ce4b7}.bottom{position:fixed;bottom:0;left:0;right:0;background:#090e18ed;border-top:1px solid var(--line);display:flex;justify-content:center;gap:26px;padding:11px 8px calc(11px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}.bottom button{border:0;background:none;color:#8290a5;font-size:11px}.bottom button.active{color:#8bbcff}.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#eaf1ff;color:#111827;padding:11px 16px;border-radius:12px;box-shadow:0 8px 30px #0008;display:none;max-width:90%;font-weight:650;z-index:10}
+@media(max-width:560px){.app{padding:12px 10px 90px}.agent-list{grid-template-columns:1fr}.metric{min-height:84px;padding:11px}.metric strong{font-size:21px}.brand h1{font-size:15px}.formgrid{grid-template-columns:1fr}.top{margin-bottom:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="logo">VM</div><div class="brand"><h1>VODAMEGA CONTROL PRO</h1><small>Central de operações · Moçambique</small></div><span class="connected">● DEMO</span></header>
+<nav class="tabs">
+<button class="tab active" data-panel="dashboard">Painel central</button><button class="tab" data-panel="agents">Agentes</button><button class="tab" data-panel="transfer">Transferências</button><button class="tab" data-panel="admin">Admin</button>
+</nav>
+<section id="dashboard" class="panel active">
+<div class="section-title">Visão geral <span class="muted">Atualização local</span></div>
+<div class="grid">
+<div class="metric"><div><small>Agentes online</small><strong id="onlineCount">2 / 2</strong></div><span class="ico">▣</span></div>
+<div class="metric purple"><div><small>SIMs registados</small><strong id="simCount">4</strong></div><span class="ico">▤</span></div>
+<div class="metric"><div><small>Na vez</small><strong style="font-size:17px;color:#78aaff">AUTONGBOT</strong></div><span class="ico">ϟ</span></div>
+<div class="metric gold"><div><small>Aguardando</small><strong id="pendingCount">1</strong></div><span class="ico">◷</span></div>
+</div>
+<div class="section-title">Agentes <button class="action secondary" onclick="showPanel('agents')">+ Novo agente</button></div>
+<div class="agent-list" id="dashboardAgents"></div>
+<div class="section-title">Registos <span class="muted" id="recordCount">105 operações</span></div>
+<div class="filters"><button class="filter active" data-filter="all">Todos</button><button class="filter" data-filter="done">Entregue</button><button class="filter" data-filter="pending">Outros</button></div>
+<div class="logs" id="dashboardLogs"></div>
+</section>
+<section id="agents" class="panel">
+<div class="section-title">Gestão de agentes <span class="muted">Adicionar e gerir</span></div>
+<div class="box">
+<div class="field"><label>Nome do agente</label><input id="agentName" placeholder="Ex.: AGENTE 03"></div>
+<div class="field"><label>Modelo do telemóvel</label><input id="agentDevice" placeholder="Ex.: Samsung A05"></div>
+<div class="field"><label>SIMs associados</label><select id="agentSims"><option>SIM 1 e SIM 2</option><option>SIM 1</option><option>SIM 2</option></select></div>
+<button class="action" onclick="addAgent()">+ Adicionar agente</button>
+</div>
+<div class="section-title">Agentes registados</div><div class="agent-list" id="allAgents"></div>
+</section>
+<section id="transfer" class="panel">
+<div class="section-title">Nova transferência <span class="muted">Modo de demonstração</span></div>
+<div class="notice">⚠️ Esta versão é apenas uma demonstração de interface. Não consulta a rede Vodacom nem envia megabytes reais. Uma transferência real exige integração/API ou serviço USSD oficialmente autorizado pela Vodacom.</div>
+<div class="box">
+<div class="field"><label>Número Vodacom de destino</label><input id="dest" inputmode="tel" placeholder="84 / 85 / 86 / 87 XXXXXXX"></div>
+<div class="formgrid">
+<div class="field"><label>Quantidade (MB)</label><input id="mb" type="number" min="1" placeholder="Ex.: 1024"></div>
+<div class="field"><label>Agente</label><select id="transferAgent"></select></div>
+</div>
+<div class="field"><label>Cartão SIM</label><select id="sim"><option>SIM 1</option><option>SIM 2</option></select></div>
+<button class="action" style="width:100%" onclick="demoTransfer()">Registar transferência de teste</button>
+</div>
+<div class="section-title">Últimas operações</div><div class="logs" id="transferLogs"></div>
+</section>
+<section id="admin" class="panel">
+<div class="section-title">Painel de administrador <span class="tag">DEMO LOCAL</span></div>
+<div class="notice">A gestão de acessos abaixo é demonstrativa e guarda dados apenas neste navegador. Antes de publicar para vários utilizadores, é necessário ligar uma base de dados e autenticação no servidor, com permissões de administrador.</div>
+<div class="box">
+<div class="field"><label>Nome / telefone do utilizador</label><input id="userName" placeholder="Ex.: Utilizador 84xxxxxxx"></div>
+<div class="field"><label>Dias de acesso</label><select id="days"><option>7</option><option>15</option><option selected>30</option><option>60</option><option>90</option><option>365</option></select></div>
+<button class="action" onclick="addUser()">Criar acesso de demonstração</button>
+</div>
+<div class="section-title">Utilizadores e validade</div><div class="box" id="usersList"><div class="userrow"><span>Administrador principal</span><span class="tag">Ativo</span></div></div>
+</section>
+</div>
+<nav class="bottom"><button class="active" data-go="dashboard">⌂<br>Painel</button><button data-go="agents">▦<br>Agentes</button><button data-go="transfer">⇄<br>Transferir</button><button data-go="admin">⚙<br>Admin</button></nav>
+<div class="toast" id="toast"></div>
+<script>
+const agents=[{name:"AUTONGBOT",device:"A05",sims:"SIM 1 e SIM 2",count:"18/20",online:true},{name:"123",device:"INFINIX",sims:"SIM 1 e SIM 2",count:"19/20",online:true}];
+let logs=[
+{number:"84210",mb:1024,agent:"AUTONGBOT",sim:"SIM 2",status:"pending",time:"24/12 16:56"},
+{number:"8477•••••",mb:560,agent:"AUTONGBOT",sim:"SIM 2",status:"done",time:"24/12 16:47"},
+{number:"85282•••••",mb:1229,agent:"123",sim:"SIM 1",status:"done",time:"24/12 16:39"},
+{number:"85883•••••",mb:400,agent:"123",sim:"SIM 2",status:"done",time:"24/12 16:31"}
+];
+let users=[];let activeFilter="all";
+const $=id=>document.getElementById(id);
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2600)}
+function showPanel(id){document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("active",p.id===id));document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.panel===id));document.querySelectorAll(".bottom button").forEach(b=>b.classList.toggle("active",b.dataset.go===id));window.scrollTo(0,0)}
+document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>showPanel(b.dataset.panel));
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>showPanel(b.dataset.go));
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{activeFilter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderLogs()});
+function agentCard(a,i){return `<article class="agent"><div class="agent-head"><span class="phone">▣</span><div><div class="agent-name">${esc(a.name)}</div><div class="agent-sub">${esc(a.device)} · ${esc(a.sims)}</div></div><span class="count">${esc(a.count)}</span></div><div class="simline"><span>SIM 1: ${i+9}<br>SIM 2: ${i+9}</span><b>${a.online?"ONLINE":"OFFLINE"}</b></div><div class="agent-foot"><span class="status">● ${a.online?"Online":"Offline"}</span><button class="action secondary" onclick="toggleAgent(${i})">${a.online?"Desativar":"Ativar"}</button></div></article>`}
+function renderAgents(){$("dashboardAgents").innerHTML=agents.slice(0,2).map(agentCard).join("");$("allAgents").innerHTML=agents.map((a,i)=>agentCard(a,i)).join("");$("onlineCount").textContent=agents.filter(a=>a.online).length+" / "+agents.length;$("simCount").textContent=agents.length*2;$("transferAgent").innerHTML=agents.map(a=>`<option>${esc(a.name)}</option>`).join("")}
+function renderLogs(){const filtered=logs.filter(l=>activeFilter==="all"||(activeFilter==="done"?l.status==="done":l.status!=="done"));const markup=filtered.map(l=>`<article class="log"><span class="dot ${l.status==="pending"?"pending":""}">${l.status==="done"?"✓":"●"}</span><div class="log-main"><b>${esc(l.number)}</b><small>Megas · ${esc(l.time)} · ${esc(l.agent)} · ${esc(l.sim)}</small></div><div class="amount">${Number(l.mb).toLocaleString("pt-PT")} MB<span class="state ${l.status==="pending"?"pending":""}">${l.status==="done"?"✓ Entregue":"● Incerto / teste"}</span></div></article>`).join("");$("dashboardLogs").innerHTML=markup||'<div class="muted">Sem registos nesta categoria.</div>';$("transferLogs").innerHTML=markup;$("recordCount").textContent=logs.length+" operações";$("pendingCount").textContent=logs.filter(l=>l.status!=="done").length}
+function toggleAgent(i){agents[i].online=!agents[i].online;renderAgents();toast("Estado do agente atualizado (demonstração).")}
+function addAgent(){const name=$("agentName").value.trim();if(!name)return toast("Indica o nome do agente.");agents.push({name,device:$("agentDevice").value.trim()||"Android",sims:$("agentSims").value,count:"0/20",online:true});$("agentName").value="";$("agentDevice").value="";renderAgents();toast("Agente adicionado nesta demonstração.")}
+function demoTransfer(){const n=$("dest").value.trim(),mb=Number($("mb").value);if(!/^(84|85|86|87)\d{7}$/.test(n))return toast("Introduz um número moçambicano válido (9 dígitos).");if(!Number.isFinite(mb)||mb<1)return toast("Indica uma quantidade de MB válida.");logs.unshift({number:n.slice(0,5)+"••••",mb,agent:$("transferAgent").value,sim:$("sim").value,status:"pending",time:new Date().toLocaleString("pt-PT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})});$("dest").value="";$("mb").value="";renderLogs();showPanel("dashboard");toast("Registo de teste criado. Nenhum MB foi enviado.");}
+function addUser(){const name=$("userName").value.trim();if(!name)return toast("Indica o nome ou telefone.");const days=Number($("days").value);const expiry=new Date(Date.now()+days*86400000);users.push({name,days,expiry});$("userName").value="";renderUsers();toast("Acesso de demonstração criado.")}
+function renderUsers(){$("usersList").innerHTML='<div class="userrow"><span>Administrador principal</span><span class="tag">Ativo</span></div>'+users.map(u=>`<div class="userrow"><div><b>${esc(u.name)}</b><div class="muted">${u.days} dias · termina ${u.expiry.toLocaleDateString("pt-PT")}</div></div><span class="tag">${u.expiry>Date.now()?"Ativo":"Expirado"}</span></div>`).join("")}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+renderAgents();renderLogs();renderUsers();
+</script>
+</body></html>
